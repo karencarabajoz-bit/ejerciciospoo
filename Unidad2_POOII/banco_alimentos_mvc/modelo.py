@@ -95,7 +95,7 @@ class BancoAlimentos:
         self.alimentos.append(Alimento(codigo, nombre, peso_unidad, stock))
         return codigo, None
 
-    def entregar(self, codigo, cantidad, familia):
+    def entregar(self, codigo, cantidad, familia, fecha):
         alimento = self.buscar_por_codigo(codigo)
         if alimento is None:
             return None, None, "no existe ese código"
@@ -114,6 +114,11 @@ class BancoAlimentos:
 
         kg = cantidad * alimento.peso_unidad
         alimento.stock -= cantidad
+        fecha = fecha.strip()
+        if fecha == "":
+            fecha = "N/A"
+        if "," in fecha:
+            return None, None, "la fecha no puede tener comas"
 
         numero = len(self.entregas) + 1
         entrega = Entrega(numero, codigo, familia, cantidad, kg)

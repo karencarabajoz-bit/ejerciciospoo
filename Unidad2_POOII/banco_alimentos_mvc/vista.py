@@ -24,6 +24,7 @@ class VistaBancoAlimentos:
         codigo = input("Código del alimento: ").strip()
         cantidad = input("Cantidad: ").strip()
         familia = input("Apellido de la familia: ").strip()
+        fecha = input("Fecha (sin comas): ").strip()
         return codigo, cantidad, familia
 
     def pedir_numero_entrega(self):

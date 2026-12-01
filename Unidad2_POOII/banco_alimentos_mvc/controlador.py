@@ -24,8 +24,8 @@ class ControladorBancoAlimentos:
 
             elif opcion == "3":
                 try:
-                    codigo, cantidad, familia = self.vista.pedir_datos_entrega()
-                    entrega, quedan, error = self.modelo.entregar(int(codigo), int(cantidad), familia)
+                    codigo, cantidad, familia, fecha = self.vista.pedir_datos_entrega()
+                    entrega, quedan, error = self.modelo.entregar(int(codigo), int(cantidad), familia, fecha)
                     if error is not None:
                         self.vista.mostrar_error(error)
                     else:
@@ -66,7 +66,7 @@ class ControladorBancoAlimentos:
 
             elif opcion == "8":
                 self.modelo.guardar()
-                self.vista.mostrar_mensaje("Datos guardados. ¡Hasta pronto!")
+                self.vista.mostrar_mensaje("Datos guardados")
 
             else:
                 self.vista.mostrar_error("opción no válida")
