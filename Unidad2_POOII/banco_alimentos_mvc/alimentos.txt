@@ -1,0 +1,5 @@
+1,Arroz (funda),2.0,50
+2,Atún (lata),0.18,80
+3,Aceite (litro),0.92,30
+4,papa,0.2,30
+5,TOMATES,2.0,20
