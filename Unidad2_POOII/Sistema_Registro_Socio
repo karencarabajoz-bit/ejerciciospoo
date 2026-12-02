@@ -1,0 +1,120 @@
+import sys
+from PyQt6.QtWidgets import(QApplication, QMainWindow, QWidget, QLabel,
+                             QLineEdit, QTextEdit, QComboBox, QCheckBox,
+                             QRadioButton, QPushButton, QTableWidget,
+                             QTableWidgetItem, QMessageBox,
+                             QVBoxLayout, QHBoxLayout, QFormLayout
+                            )
+app= QApplication(sys.argv)
+ventana= QMainWindow()
+ventana.setWindowTitle("ventana Karen")
+ventana.resize(750,650)
+contenedor= QWidget()
+columna= QVBoxLayout()
+fila= QHBoxLayout()
+formulario= QFormLayout()
+botones= QVBoxLayout()
+
+
+#formularios y controles 
+
+lbl_titulo= QLabel("--RESGISTRO DE SOCIOS--")
+columna.addWidget(lbl_titulo)
+formulario= QFormLayout()
+txt_cedula= QLineEdit()
+txt_cedula.setPlaceholderText("Ingrese su cedula")
+
+txt_nombre= QLineEdit()
+txt_nombre.setPlaceholderText("Ingrese su nombre")
+
+txt_direccion= QTextEdit()
+txt_direccion.setPlaceholderText("Ingrese su direccion")
+txt_direccion.setMaximumHeight(60)
+
+cmb_tipo_cuenta= QComboBox()
+cmb_tipo_cuenta.addItems(["Ahorros","Corriente"])
+
+botones=QHBoxLayout()
+fila_generos= QHBoxLayout()
+rb_masculino= QRadioButton("Masculino")
+rb_femenino= QRadioButton("Femenino")
+
+chbx_terminos= QCheckBox("Acepto los terminos y condiciones")
+
+btn_guardar= QPushButton("Guardar socio")
+btn_limpiar= QPushButton("Limpiar Formulario")
+
+tabla= QTableWidget(0,5)
+tabla.setHorizontalHeaderLabels(["Cedula","nombre", "Direccion","Tipo de cuenta", "Genero"])
+#layautss y tabla
+
+def guardar_socio ():
+    cedula = txt_cedula.text()
+    nombre= txt_nombre.text()
+    direccion = txt_direccion.toPlainText()
+    tipo_cuenta= cmb_tipo_cuenta.currentText()
+    filatabla= tabla.rowCount()
+    tabla.insertRow(filatabla)
+    tabla.setItem(filatabla, 0, QTableWidgetItem(cedula))
+    tabla.setItem(filatabla, 1, QTableWidgetItem(nombre))
+    tabla.setItem(filatabla, 2, QTableWidgetItem(direccion))
+    tabla.setItem(filatabla, 3, QTableWidgetItem(tipo_cuenta))
+    genero = ""
+    if rb_masculino.isChecked():
+        genero= "Masculino"
+    elif rb_femenino.isChecked():
+        genero= "Femenino"
+    else:
+        genero= "no se escogio"
+    acepto= ""
+    if chbx_terminos.isChecked():
+        acepto= "Si acepto terminos"
+    else:
+        acepto= "No acepto terminos"  
+    tabla.setItem(filatabla,4, QTableWidgetItem(genero))
+
+    QMessageBox.information(ventana, "Informacion", "Datos guardados correctamente")
+    limpiar()
+
+def limpiar():
+    txt_cedula.clear()
+    txt_nombre.clear()
+    txt_direccion.clear()
+    cmb_tipo_cuenta.setCurrentIndex(0)
+    rb_masculino.setChecked(False)
+    rb_femenino.setChecked(False)
+    chbx_terminos.setChecked(False)
+    QMessageBox.warning(ventana, "Informacion","Se limpiaron los campos")
+
+
+
+
+
+#funciones, conexiones y ejecucion
+btn_guardar.clicked.connect(guardar_socio)
+btn_limpiar.clicked.connect(limpiar) 
+formulario.addRow(QLabel("cedula"), txt_cedula)
+formulario.addRow(QLabel("nombre"), txt_nombre)
+formulario.addRow(QLabel("direccion"), txt_direccion)
+formulario.addRow(QLabel("tipo de cuenta"), cmb_tipo_cuenta)
+formulario.addRow(QLabel("genero"), fila_generos)
+
+
+
+columna.addLayout(formulario)
+fila_generos.addWidget(rb_femenino)
+fila_generos.addWidget(rb_masculino)
+columna.addWidget(chbx_terminos)
+columna.addLayout(botones)
+botones.addWidget(btn_guardar)
+botones.addWidget(btn_limpiar)
+columna.addWidget(tabla)
+
+#=====================================
+contenedor.setLayout(columna)
+columna.addLayout(fila)
+columna.addLayout(formulario)
+ventana.setCentralWidget(contenedor)
+ventana.show()
+sys.exit(app.exec())
+

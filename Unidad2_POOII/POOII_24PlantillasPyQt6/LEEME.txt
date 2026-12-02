@@ -1,0 +1,19 @@
+PLANTILLAS PyQt6 · POO II · Unidad 2 · Tema 2.4
+=================================================
+Antes de clase:   pip install PyQt6
+(Si Windows bloquea la DLL:  pip install PySide6  y cambie PyQt6 por PySide6 en el import.)
+
+Cómo se usan:
+1. Abra el archivo del ejemplo que la docente está explicando (01, 02, 03...).
+2. Escriba SOLO en el bloque "ESCRIBA AQUÍ". Las pistas le dicen qué va.
+3. Ejecute:  python 07_qpushbutton_evento.py
+4. Si funciona, haga el "Pruebe" de la diapositiva (cambie un texto u opción).
+
+00_plantilla_base.py: para los retos o ejercicios nuevos.
+
+Errores frecuentes:
+- clicked.connect(saludar())  -> va SIN paréntesis: clicked.connect(saludar)
+- txt_direccion.text() en un QTextEdit -> se usa toPlainText()
+- columna.addWidget(fila) -> un layout se agrega con addLayout(fila)
+- Ventana vacía -> falta setLayout o setCentralWidget
+- IndentationError -> el cuerpo de la función va con 4 espacios
