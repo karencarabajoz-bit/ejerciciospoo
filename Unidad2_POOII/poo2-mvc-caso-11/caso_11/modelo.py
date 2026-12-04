@@ -13,7 +13,7 @@ class Alimento:
         self.stock = stock
 
     def como_lista(self):
-        
+        # Texto de cada columna de la tabla de alimentos
         return [str(self.codigo), self.nombre, f"{self.peso_unidad:.2f}", str(self.stock)]
 
 
@@ -28,7 +28,6 @@ class Entrega:
         self.estado = estado
 
     def como_lista(self):
-        
         return [str(self.numero), str(self.codigo_alimento), self.familia,
                 str(self.cantidad), f"{self.kg_entregados:.2f}", self.fecha, self.estado]
 
@@ -133,7 +132,6 @@ class BancoAlimentos:
         if "," in fecha:
             return None, None, "la fecha no puede tener comas"
 
-        
         kg = round(cantidad * alimento.peso_unidad, 2)
         alimento.stock -= cantidad
 

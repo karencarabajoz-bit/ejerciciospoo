@@ -12,16 +12,13 @@ class VistaBancoAlimentos(QMainWindow):
 
     def __init__(self):
         super().__init__()
-        
         loadUi(str(CARPETA / "ventana_alimentos.ui"), self)
 
         self.lbl_logo.setPixmap(QPixmap(str(CARPETA / "logo.png")))
 
-    
         for tabla in (self.tabla, self.tabla_entregas):
             tabla.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
 
-   
     def datos_alimento(self):
         return self.txt_nombre.text(), self.txt_peso.text(), self.txt_stock.text()
 
@@ -29,22 +26,19 @@ class VistaBancoAlimentos(QMainWindow):
         return self.txt_familia.text(), self.txt_cantidad.text(), self.txt_fecha.text()
 
     def codigo_seleccionado(self):
-        
         fila = self.tabla.currentRow()
         if fila < 0:
             return None
-        return int(self.tabla.item(fila, 0).text())  
+        return int(self.tabla.item(fila, 0).text())
 
     def numero_entrega_seleccionada(self):
-       
         fila = self.tabla_entregas.currentRow()
         if fila < 0:
             return None
-        return int(self.tabla_entregas.item(fila, 0).text())  
+        return int(self.tabla_entregas.item(fila, 0).text())
 
-    
     def _llenar(self, tabla, filas):
-        tabla.setRowCount(0)  
+        tabla.setRowCount(0)
         for fila in filas:
             n = tabla.rowCount()
             tabla.insertRow(n)
@@ -65,10 +59,9 @@ class VistaBancoAlimentos(QMainWindow):
         for caja in (self.txt_familia, self.txt_cantidad, self.txt_fecha):
             caja.clear()
 
-    
     def mostrar_estado(self, texto, es_error=False):
         barra = self.statusBar()
-        barra.setProperty("error", es_error)  
+        barra.setProperty("error", es_error)
         barra.style().unpolish(barra)
         barra.style().polish(barra)
         barra.showMessage(texto)
@@ -77,14 +70,13 @@ class VistaBancoAlimentos(QMainWindow):
         QMessageBox.information(self, "Banco de Alimentos", mensaje)
 
     def mostrar_error(self, mensaje):
-        self.mostrar_estado(mensaje, es_error=True)  
-        QMessageBox.warning(self, "Error", mensaje)  
+        self.mostrar_estado(mensaje, es_error=True)
+        QMessageBox.warning(self, "Error", mensaje)
 
     def confirmar(self, texto):
-        
         respuesta = QMessageBox.question(
             self, "Confirmar anulación", texto,
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.No,  
+            QMessageBox.StandardButton.No,
         )
         return respuesta == QMessageBox.StandardButton.Yes

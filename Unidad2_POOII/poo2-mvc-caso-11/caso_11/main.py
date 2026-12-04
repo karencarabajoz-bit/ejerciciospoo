@@ -15,8 +15,13 @@ app = QApplication(sys.argv)
 
 app.setStyleSheet((CARPETA / "estilos.qss").read_text(encoding="utf-8"))
 
+
 modelo = BancoAlimentos()                               
 vista = VistaBancoAlimentos()                            
+
+modelo = BancoAlimentos()          
+vista = VistaBancoAlimentos()                           
+
 controlador = ControladorBancoAlimentos(modelo, vista)   
 
 vista.show()

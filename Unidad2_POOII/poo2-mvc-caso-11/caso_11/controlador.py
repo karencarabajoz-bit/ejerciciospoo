@@ -1,10 +1,8 @@
 class ControladorBancoAlimentos:
-    
     def __init__(self, modelo, vista):
         self.modelo = modelo
         self.vista = vista
 
-        
         self.vista.btn_guardar.clicked.connect(self.guardar_alimento)
         self.vista.btn_limpiar.clicked.connect(self.vista.limpiar)
         self.vista.btn_entregar.clicked.connect(self.entregar)
@@ -14,7 +12,6 @@ class ControladorBancoAlimentos:
         self.refrescar("Sistema listo")
 
     def refrescar(self, mensaje):
-        
         self.vista.mostrar_alimentos(self.modelo.alimentos)
         self.vista.mostrar_entregas(self.modelo.entregas)
         r = self.modelo.reporte()
@@ -26,7 +23,6 @@ class ControladorBancoAlimentos:
     def guardar_alimento(self):
         nombre, peso, stock = self.vista.datos_alimento()
 
-        
         try:
             peso = float(peso.replace(",", "."))  # acepta 0,18 y 0.18
             stock = int(stock)
@@ -34,7 +30,6 @@ class ControladorBancoAlimentos:
             self.vista.mostrar_error("El peso y el stock deben ser números válidos.")
             return
 
-        
         codigo, error = self.modelo.registrar(nombre, peso, stock)
         if error is not None:
             self.vista.mostrar_error(error.capitalize() + ".")
@@ -44,7 +39,6 @@ class ControladorBancoAlimentos:
         self.refrescar(f"Alimento registrado (código {codigo})")
 
     def entregar(self):
-       
         codigo = self.vista.codigo_seleccionado()
         if codigo is None:
             self.vista.mostrar_error("Seleccione un alimento en la tabla.")
@@ -74,7 +68,6 @@ class ControladorBancoAlimentos:
             self.vista.mostrar_error("Seleccione una entrega en la tabla de entregas.")
             return
 
-      
         if not self.vista.confirmar(f"¿Anular la entrega N.º {numero}? El stock volverá al inventario."):
             return  # el usuario dijo No
 
