@@ -1,34 +1,27 @@
 import sys
 from pathlib import Path
 
-try:
-    from PyQt6.QtWidgets import QApplication
-except ImportError:
-    from PySide6.QtWidgets import QApplication
+from PyQt6.QtWidgets import QApplication
 
 from modelo import RegistroEstudiantes
 from vista import VentanaRegistro
 from controlador import ControladorRegistro
 
+
 CARPETA = Path(__file__).resolve().parent
-ARCHIVO_QSS = CARPETA / "estilos.qss"
-ARCHIVO_DATOS = CARPETA / "estudiantes.csv"
 
-
-def main():
+if __name__ == "__main__":
     app = QApplication(sys.argv)
+    app.setStyle("Fusion")
 
-    if ARCHIVO_QSS.exists():
-        app.setStyleSheet(ARCHIVO_QSS.read_text(encoding="utf-8"))
+  
+    estilo_path = CARPETA / "estilo.qss"
+    if estilo_path.exists():
+        app.setStyleSheet(estilo_path.read_text(encoding="utf-8"))
 
-    registro = RegistroEstudiantes(ARCHIVO_DATOS)
-    vista = VentanaRegistro()
-    controlador = ControladorRegistro(vista, registro)
-    vista._controlador = controlador
+    registro = RegistroEstudiantes(CARPETA / "registros.csv")  
+    vista = VentanaRegistro()                                  
+    controlador = ControladorRegistro(vista, registro)         
 
     vista.show()
     sys.exit(app.exec())
-
-
-if __name__ == "__main__":
-    main()
