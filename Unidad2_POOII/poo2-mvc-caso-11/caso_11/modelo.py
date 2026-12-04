@@ -12,6 +12,10 @@ class Alimento:
         self.peso_unidad = peso_unidad
         self.stock = stock
 
+    def como_lista(self):
+        # Texto de cada columna de la tabla de alimentos
+        return [str(self.codigo), self.nombre, f"{self.peso_unidad:.2f}", str(self.stock)]
+
 
 class Entrega:
     def __init__(self, numero, codigo_alimento, familia, cantidad, kg_entregados, fecha="N/A", estado="ACTIVA"):
@@ -22,6 +26,10 @@ class Entrega:
         self.kg_entregados = kg_entregados
         self.fecha = fecha
         self.estado = estado
+
+    def como_lista(self):
+        return [str(self.numero), str(self.codigo_alimento), self.familia,
+                str(self.cantidad), f"{self.kg_entregados:.2f}", self.fecha, self.estado]
 
 
 class BancoAlimentos:
@@ -118,14 +126,14 @@ class BancoAlimentos:
         if cantidad > alimento.stock:
             return None, None, f"solo hay {alimento.stock} unidades"
 
-        kg = round(cantidad * alimento.peso_unidad, 2)
-        alimento.stock -= cantidad
-
         fecha = fecha.strip()
         if fecha == "":
             fecha = "N/A"
         if "," in fecha:
             return None, None, "la fecha no puede tener comas"
+
+        kg = round(cantidad * alimento.peso_unidad, 2)
+        alimento.stock -= cantidad
 
         numero = len(self.entregas) + 1
         entrega = Entrega(numero, codigo, familia, cantidad, kg, fecha, "ACTIVA")
