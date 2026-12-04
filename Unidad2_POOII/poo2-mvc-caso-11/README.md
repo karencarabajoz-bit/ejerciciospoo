@@ -16,7 +16,7 @@ TEC Azuay · POO II · Período 2026-2P
 ```
 .
 ├── README.md
-├── Capturas/              Capturas de las pruebas
+├── Capturas/              Capturas de las pruebasP
 └── caso_11/               Caso 11: Banco de alimentos parroquial
     ├── main.py
     ├── modelo.py          Modelo
